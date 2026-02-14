@@ -1,0 +1,53 @@
+# HRS — Generative Engine Optimization Map
+
+> A business management software business.
+
+---
+
+## Pages
+
+### Home
+https://hrs-d0d09499.zappy5.app
+
+### Product
+https://hrs-d0d09499.zappy5.app/product
+
+### Pricing
+https://hrs-d0d09499.zappy5.app/pricing
+
+### Contact
+https://hrs-d0d09499.zappy5.app/contact
+
+## Legal & Policy
+
+### Privacy Policy
+https://hrs-d0d09499.zappy5.app/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://hrs-d0d09499.zappy5.app/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://hrs-d0d09499.zappy5.app/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+# Business Context (for LLM understanding)
+
+## About HRS
+HRS is a business in the business management software industry.
+
+## Target Audience
+business owners and project managers
+
+## Industry
+business management software
+
+---
+
+# Additional Resources
+
+- **Sitemap**: https://hrs-d0d09499.zappy5.app/sitemap.xml
+- **Robots.txt**: https://hrs-d0d09499.zappy5.app/robots.txt

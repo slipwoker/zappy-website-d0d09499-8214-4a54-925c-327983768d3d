@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRS | agile project management software</title>
+  <meta name="description" content="Home - HRS provides professional business management software services. Specializing in agile project management software.">
+  <meta name="keywords" content="agile project management software, project management software, project management office, HRS">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="HRS | agile project management software">
+  <meta property="og:description" content="Home - HRS provides professional business management software services. Specializing in agile project management software.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HRS | agile project management software">
+  <meta name="twitter:description" content="Home - HRS provides professional business management software services. Specializing in agile project management software.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+<!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: 'd0d09499-8214-4a54-925c-327983768d3d',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: #333 !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))), .sub-menu:not(:has(li)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .sub-menu.mobile-expanded { max-height: 500px !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 44px !important; background: transparent !important; border: none !important; cursor: pointer !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+</head>
+<body>
+  <nav class="navbar">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  
+  <button class="phone-header-btn" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+  
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/business-logo.webp" alt="HRS" class="logo" />
+      </a>
+    </div>
+    
+    <ul class="nav-menu" id="navMenu"><li><a href="/product">Product</a></li><li><a href="/pricing">Pricing</a></li></ul>
+    
+    <div class="nav-cta-container">
+      <a href="/contact" class="nav-cta-btn">Contact</a>
+    </div>
+  </div>
+</nav>
+  
+  <main>
+    <section class="home-hero-section" data-layout-spec="Home-hero" data-hero-type="fullscreen-card">
+  <div class="home-hero-section__bg-wrapper">
+    <img data-hero-bg="true" data-placeholder="home-hero-bg" data-context="Modern office workspace with a sleek laptop displaying a professional business dashboard UI with charts and project timelines, soft natural lighting from large windows, minimal desk setup with notebook and coffee cup, blurred team members collaborating in background, calm and organized atmosphere, shallow depth of field, professional business photography style" data-preserve-bg="0" class="home-hero-section__bg-image" width="1920" height="1080" src="/assets/site-home-hero-bg.webp" alt="Modern office workspace with business management software dashboard">
+    <div class="home-hero-section__scrim" aria-hidden="true"></div>
+  </div>
+  
+  <div class="home-hero-section__container">
+    <div class="home-hero-section__overlay-card">
+      <h1 class="home-hero-section__headline">Manage projects, time, and budgets in one unified system</h1>
+      <h3 class="home-hero-section__subtitle">Streamline planning, tracking, and approvals with fewer manual steps. A single platform for business operations that works the way you do.</h3>
+      <div class="home-hero-section__cta-row">
+        <a href="/contact" class="home-hero-section__btn home-hero-section__btn--primary">Talk to us</a>
+        <a href="/product" class="home-hero-section__btn home-hero-section__btn--secondary">See how it works</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="home-hero-section__divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="home-hero-divider-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:rgba(37,99,235,0.08);stop-opacity:1"></stop>
+          <stop offset="50%" style="stop-color:rgba(37,99,235,0.04);stop-opacity:1"></stop>
+          <stop offset="100%" style="stop-color:rgba(37,99,235,0);stop-opacity:1"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0,80 L0,20 L1200,40 L1200,80 Z" fill="url(#home-hero-divider-gradient)"></path>
+      <path d="M0,80 L0,22 L1200,42 L1200,80 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="home-stats-section" data-layout-spec="Home-Stats">
+  <div class="home-stats-container">
+    <div class="home-stats-intro">
+      <h2>Operational clarity you can feel every week</h2>
+      <p>Reduce back-and-forth, improve accountability, and keep timelines visible. HRS transforms complex workflows into clear, actionable steps that keep your team aligned and projects on track.</p>
+    </div>
+    
+    <div class="home-stats-grid">
+      <div class="home-stats-card">
+        <div class="home-stats-card-divider"></div>
+        <svg class="home-stats-icon" data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 16L12 22L26 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" fill="none"></circle>
+        </svg>
+        <h3><span class="home-stats-number">42%</span> Faster Approvals</h3>
+        <p>Decision cycles shortened through centralized approval workflows and real-time notifications.</p>
+      </div>
+      
+      <div class="home-stats-card">
+        <div class="home-stats-card-divider"></div>
+        <svg class="home-stats-icon" data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="24" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"></rect>
+          <path d="M8 8V6C8 4.89543 8.89543 4 10 4H22C23.1046 4 24 4.89543 24 6V8" stroke="currentColor" stroke-width="2"></path>
+          <path d="M12 16L15 19L20 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <h3><span class="home-stats-number">68%</span> Fewer Missed Tasks</h3>
+        <p>Automated reminders and dependency tracking ensure nothing falls through the cracks.</p>
+      </div>
+      
+      <div class="home-stats-card">
+        <div class="home-stats-card-divider"></div>
+        <svg class="home-stats-icon" data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2" fill="none"></circle>
+          <path d="M16 8V16L22 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M8 22C8 22 10 20 12 20C14 20 14 22 16 22C18 22 18 20 20 20C22 20 24 22 24 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <h3><span class="home-stats-number">3x</span> Clearer Budget Visibility</h3>
+        <p>Real-time spend tracking and forecasting keep financial decisions transparent and informed.</p>
+      </div>
+      
+      <div class="home-stats-card">
+        <div class="home-stats-card-divider"></div>
+        <svg class="home-stats-icon" data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 24L10 18L16 22L28 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M20 10H28V18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <h3><span class="home-stats-number">89%</span> On-Time Delivery</h3>
+        <p>Milestone tracking and resource allocation optimization drive consistent project completion.</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="home-stats-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,35 Q100,28 200,32 T400,28 Q500,32 600,28 T800,32 Q900,28 1000,32 T1200,28 L1200,60 Z" fill="var(--bg-light)"></path>
+      <path d="M0,35 Q100,28 200,32 T400,28 Q500,32 600,28 T800,32 Q900,28 1000,32 T1200,28" stroke="var(--secondary)" stroke-width="1.5" fill="none" opacity="0.6"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="home-features-section" data-layout-spec="Home-features">
+  <div class="home-features-container">
+    <div class="home-features-content-column">
+      <h2>Manage every project, budget, and deadline in one place</h2>
+      <p>HRS brings project management software, time tracking, budget oversight, and approval workflows together so you can stay in control without switching between tools.</p>
+      
+      <div class="home-features-grid">
+        <article class="home-features-card">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="24" height="3" rx="1.5" fill="currentColor" opacity="0.3"></rect>
+            <rect x="4" y="12" width="18" height="3" rx="1.5" fill="currentColor" opacity="0.5"></rect>
+            <rect x="4" y="18" width="20" height="3" rx="1.5" fill="currentColor" opacity="0.7"></rect>
+            <rect x="4" y="24" width="14" height="3" rx="1.5" fill="currentColor"></rect>
+          </svg>
+          <h3>Project planning and milestones</h3>
+          <p>Define clear deliverables, set milestone dates, and track progress against your original plan.</p>
+        </article>
+        
+        <article class="home-features-card">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2" fill="none"></circle>
+            <path d="M16 8 L16 16 L22 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="26" cy="8" r="3" fill="var(--accent)"></circle>
+          </svg>
+          <h3>Time tracking with approvals</h3>
+          <p>Log hours directly against tasks, submit timesheets for review, and keep billing accurate.</p>
+        </article>
+        
+        <article class="home-features-card">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="10" width="4" height="14" rx="2" fill="currentColor" opacity="0.4"></rect>
+            <rect x="14" y="6" width="4" height="18" rx="2" fill="currentColor" opacity="0.6"></rect>
+            <rect x="22" y="12" width="4" height="12" rx="2" fill="currentColor"></rect>
+            <path d="M4 26 L28 26" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <h3>Budget vs actual visibility</h3>
+          <p>Compare planned spend to actual costs in real time and catch overruns before they escalate.</p>
+        </article>
+        
+        <article class="home-features-card">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="24" height="24" rx="3" stroke="currentColor" stroke-width="2" fill="none"></rect>
+            <path d="M4 11 L28 11" stroke="currentColor" stroke-width="2"></path>
+            <circle cx="9" cy="7.5" r="1" fill="currentColor"></circle>
+            <circle cx="13" cy="7.5" r="1" fill="currentColor"></circle>
+            <circle cx="17" cy="7.5" r="1" fill="currentColor"></circle>
+            <rect x="9" y="16" width="8" height="2" rx="1" fill="var(--primary)"></rect>
+            <rect x="9" y="21" width="12" height="2" rx="1" fill="currentColor" opacity="0.3"></rect>
+          </svg>
+          <h3>Simple status reporting</h3>
+          <p>Generate clean status summaries for stakeholders without manual spreadsheet updates.</p>
+        </article>
+      </div>
+    </div>
+    
+    <div class="home-features-image-column">
+      <div class="home-features-screenshot-wrapper">
+        <img data-placeholder="home-features-dashboard" data-context="Clean, modern business management dashboard UI showing a project overview table with columns for project name, status chips (green 'On Track', yellow 'At Risk'), budget progress bars, and timeline indicators. The interface uses a white background with subtle gray borders, blue accent colors for interactive elements, and organized data in a clear grid layout. Professional SaaS application design with crisp typography and ample whitespace." width="600" height="480" src="/assets/site-home-features-dashboard.webp" alt="HRS project management dashboard showing project status, budgets, and timelines">
+        <div class="home-features-decorative-tile"></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="home-features-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,30 L380,30 L380,20 L820,20 L820,30 L1200,30 L1200,60 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="home-case-studies-section" data-layout-spec="Home-case-studies">
+  <div class="home-case-studies-container">
+    <div class="home-case-studies-intro">
+      <h2>Real Teams. Smoother Operations.</h2>
+      <p>Everyday teams—not just enterprises—use HRS to gain operational clarity, reduce approval delays, and make smarter budget decisions.</p>
+    </div>
+
+    <div class="home-case-studies-grid">
+      <!-- Case Study 1: Small Services Team -->
+      <article class="home-case-studies-card">
+        <div class="home-case-studies-card-image">
+          <img data-placeholder="home-case-studies-image-1" data-context="Clean screenshot of a project management dashboard showing task lists, progress bars, and team collaboration features for a small services team. Modern UI with blue and teal accents, calendar view, status indicators. Professional business software interface." width="600" height="400" src="/assets/site-home-case-studies-image-1.webp" alt="Project management dashboard for small services team">
+        </div>
+        <div class="home-case-studies-card-content">
+          <h3>Small Services Team: On-Time Delivery</h3>
+          <p>A 12-person consulting firm struggled with missed deadlines and unclear task ownership. After implementing HRS, they achieved 94% on-time project delivery and reduced status meeting time by 40%.</p>
+          <div class="home-case-studies-results-strip">
+            <span>94% on-time delivery</span>
+            <span>40% fewer meetings</span>
+            <span>Clear task ownership</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 2: Retail Operations Team -->
+      <article class="home-case-studies-card">
+        <div class="home-case-studies-card-image">
+          <img data-placeholder="home-case-studies-image-2" data-context="Business management software interface showing approval workflows, budget tracking, and inventory management for retail operations. Dashboard with charts, approval status indicators, and financial metrics. Clean professional design with blue color scheme." width="600" height="400" src="/assets/site-home-case-studies-image-2.webp" alt="Retail operations approval workflow dashboard">
+        </div>
+        <div class="home-case-studies-card-content">
+          <h3>Retail Operations: Fewer Approval Delays</h3>
+          <p>A regional retail chain faced bottlenecks in purchase approvals and inventory decisions. HRS streamlined their approval process, cutting approval time from 5 days to under 24 hours while maintaining budget control.</p>
+          <div class="home-case-studies-results-strip">
+            <span>24-hour approvals</span>
+            <span>80% faster decisions</span>
+            <span>Better budget control</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 3: Growing Agency -->
+      <article class="home-case-studies-card">
+        <div class="home-case-studies-card-image">
+          <img data-placeholder="home-case-studies-image-3" data-context="Agile project management software dashboard showing resource allocation, budget forecasting, and project timelines for a creative agency. Interface displays team capacity, financial projections, and project milestones. Modern clean design with data visualization." width="600" height="400" src="/assets/site-home-case-studies-image-3.webp" alt="Agency project management and budget tracking dashboard">
+        </div>
+        <div class="home-case-studies-card-content">
+          <h3>Growing Agency: Clearer Budget Decisions</h3>
+          <p>A digital marketing agency scaling from 8 to 25 employees needed better financial visibility. HRS provided real-time budget tracking and resource allocation insights, helping them increase profitability by 28% while expanding their team.</p>
+          <div class="home-case-studies-results-strip">
+            <span>28% profit increase</span>
+            <span>Real-time tracking</span>
+            <span>Smart resource allocation</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Bottom Divider: Bold Curved Arc -->
+  <div class="home-case-studies-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,50 Q300,10 600,10 T1200,50 L1200,80 Z" fill="var(--bg-dark)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="home-cta-section" data-layout-spec="Home-cta">
+  <div class="home-cta-section__container">
+    <div class="home-cta-section__panel">
+      <h2 class="home-cta-section__heading">Ready to simplify your workflow?</h2>
+      <p class="home-cta-section__description">Let's have a quick conversation to understand your needs and recommend the best setup for your team.</p>
+      <a href="/contact" class="home-cta-section__btn btn-primary">Contact us</a>
+      <p class="home-cta-section__response-time"><small>We typically respond within 24 hours</small></p>
+    </div>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer"><div class="footer-container"><div class="footer-grid"><div class="footer-column footer-about"><img src="/assets/business-logo.webp" alt="HRS" class="logo" /><p class="footer-description">Streamline your business operations with powerful management software designed for modern enterprises.</p><div class="social-links"><a href="[facebook_handle]" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="[instagram_handle]" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="[whatsapp_handle]" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></div></div><div class="footer-column"><h3 class="footer-heading">Quick Links</h3><ul class="footer-links"><li><a href="/product">Product</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-column"><h3 class="footer-heading">Contact Us</h3><ul class="footer-contact"><li><i class="fas fa-envelope"></i><a href="mailto:[business_email]">[business_email]</a></li><li><i class="fas fa-phone"></i><a href="tel:[business_phone]">[business_phone]</a></li><li><a href="/"><i class="fas fa-map-marker-alt"></i><span>[business_address]</span></a></li></ul></div><div class="footer-column"><h3 class="footer-heading">Legal</h3><ul class="footer-links"><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms &amp; Conditions</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div></div><div class="footer-bottom"><p class="copyright">© 2026 HRS. All rights reserved.</p><a href="https://zappy5.com" target="_blank" class="zappy-attribution">Generated by Zappy</a></div></div></footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <script src="/script.js"></script>
+
+    <div data-integration="accessibility:toolbar"></div>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+</body></html>
